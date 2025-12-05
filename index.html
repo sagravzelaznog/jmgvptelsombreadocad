@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Sombreado en AutoCAD</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .container {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .exercise {
+            margin: 25px 0;
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #8e44ad;
+            border-radius: 0 4px 4px 0;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+        .command {
+            font-family: 'Courier New', monospace;
+            background: #e0e0e0;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .preview {
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 15px;
+            background-color: #8e44ad;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .back-link:hover {
+            background-color: #7d3c98;
+        }
+        .note {
+            background-color: #f0e6ff;
+            border-left: 4px solid #9b59b6;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .hatch-preview {
+            width: 200px;
+            height: 150px;
+            margin: 10px auto;
+            border: 1px solid #ddd;
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicios de Sombreado en AutoCAD</h1>
+        
+        <div class="exercise">
+            <h2>Ejercicio 1: Sombreado Básico en un Rectángulo</h2>
+            <div class="preview">
+                <div class="hatch-preview" style="background: repeating-linear-gradient(45deg, #3498db, #3498db 10px, #f5f5f5 10px, #f5f5f5 20px);"></div>
+            </div>
+            
+            <div class="step">
+                <h3>Paso 1: Dibujar el contorno</h3>
+                <p>1. Dibuja un rectángulo de 100x60 unidades</p>
+                <p>Comando: <span class="command">REC</span> → <span class="command">0,0</span> → <span class="command">@100,60</span></p>
+            </div>
+            
+            <div class="step">
+                <h3>Paso 2: Aplicar sombreado</h3>
+                <p>1. Escribe <span class="command">SOMBREA</span> o haz clic en el ícono de sombreado</p>
+                <p>2. En la paleta de sombreado:</p>
+                <ul>
+                    <li>Patrón: <span class="command">ANSI31</span></li>
+                    <li>Ángulo: <span class="command">45</span> grados</li>
+                    <li>Escala: <span class="command">10</span></li>
+                </ul>
+                <p>3. Haz clic dentro del rectángulo y presiona Enter</p>
+            </div>
+            
+            <div class="note">
+                <strong>Consejo:</strong> Usa <span class="command">EDITSOMB</span> para modificar el sombreado después de aplicarlo.
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h2>Ejercicio 2: Sombreado con Múltiples Áreas</h2>
+            <div class="preview">
+                <div class="hatch-preview" style="
+                    background: 
+                        repeating-linear-gradient(45deg, #e74c3c, #e74c3c 8px, #f5f5f5 8px, #f5f5f5 16px),
+                        repeating-linear-gradient(-45deg, #2ecc71, #2ecc71 8px, #f5f5f5 8px, #f5f5f5 16px);
+                "></div>
+            </div>
+            
+            <div class="step">
+                <h3>Paso 1: Dibujar las formas</h3>
+                <p>1. Dibuja un círculo con radio de 30 unidades</p>
+                <p>Comando: <span class="command">C</span> → <span class="command">150,150</span> → <span class="command">30</span></p>
+                <p>2. Dibuja un cuadrado de 60x60 que interseque con el círculo</p>
+                <p>Comando: <span class="command">REC</span> → <span class="command">130,130</span> → <span class="command">@60,60</span></p>
+            </div>
+            
+            <div class="step">
+                <h3>Paso 2: Aplicar sombreado</h3>
+                <p>1. Escribe <span class="command">SOMBREA</span></p>
+                <p>2. Configuración:</p>
+                <ul>
+                    <li>Patrón: <span class="command">ANSI31</span></li>
+                    <li>Ángulo: <span class="command">45°</span></li>
+                    <li>Escala: <span class="command">5</span></li>
+                </ul>
+                <p>3. Haz clic en "Seleccionar objetos" y selecciona el círculo</p>
+                <p>4. Cambia el patrón a <span class="command">ANSI37</span> y repite para el cuadrado</p>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h2>Ejercicio 3: Sombreado con Gradiente</h2>
+            <div class="preview">
+                <div class="hatch-preview" style="background: linear-gradient(135deg, #9b59b6, #3498db);"></div>
+            </div>
+            
+            <div class="step">
+                <h3>Paso 1: Crear una forma compleja</h3>
+                <p>1. Dibuja un POLIGONO DE 5 LADOS:</p>
+                <p>Comando: <span class="command">POLIGONO</span> → <span class="command">5</span> → <span class="command">0,0</span>
+																	 → <span class="command">I</span>  → <span class="command">25</span></p>
+            </div>
+            
+            <div class="step">
+                <h3>Paso 2: Aplicar degradado</h3>
+                <p>1. Escribe <span class="command">DEGRADADO</span></p>
+                <p>2. En la paleta de degradado:</p>
+                <ul>
+                    <li>Selecciona "Dos colores"</li>
+                    <li>Color 1: <span style="color: #9b59b6">Morado (#9b59b6)</span></li>
+                    <li>Color 2: <span style="color: #3498db">Azul (#3498db)</span></li>
+                    <li>Ángulo: <span class="command">45°</span></li>
+                    <li>Centrado: <span class="command">Sí</span></li>
+                </ul>
+                <p>3. Haz clic dentro del poligono y presiona Enter</p>
+            </div>
+            
+            <div class="note">
+                <strong>Consejo:</strong> Usa <span class="command">HATCHTOBACK</span> si el sombreado cubre otras líneas del dibujo.
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h2>Consejos Adicionales</h2>
+            <ul>
+                <li>Usa <span class="command">HATCHGENERATEBOUNDARY</span> para crear un borde alrededor del sombreado</li>
+                <li>La variable <span class="command">HPSEPARATE</span> controla si los sombreados se crean como objetos separados</li>
+                <li>Puedes usar <span class="command">EDITSOMB</span> para modificar cualquier sombreado existente</li>
+                <li>Para áreas grandes, usa <span class="command">SOMBREA</span> con la opción "Puntos de límite"</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="../index.html" class="back-link">← Volver al Menú Principal</a>
+        </div>
+    </div>
+</body>
+</html>
